@@ -40,8 +40,10 @@ input {
   flex-direction: column;
   justify-content: space-around;
   gap: 19px;
-  height: 340px;
-  width: 700px;
+  min-height: 340px;
+  width: 780px;
+  max-width: calc(100vw - 32px);
+  box-sizing: border-box;
 
   background-color: #5e5e5e;
   padding: 20px 40px;
@@ -101,6 +103,17 @@ button {
   border: 0;
 }
 
-button:hover {
+button:hover:not(:disabled) {
   background-color: #202020;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error {
+  margin: 0;
+  color: #ff8a8a;
+  font-size: 14px;
 }
